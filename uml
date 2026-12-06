@@ -1,0 +1,207 @@
+app/
+│
+├── Enums/
+│   ├── UserStatus.php
+│   ├── UserRole.php
+│   ├── PermissionType.php
+│   ├── BookStatus.php
+│   ├── BorrowingStatus.php
+│   ├── PaymentStatus.php
+│   ├── NotificationType.php
+│   └── Language.php
+│
+├── Http/
+│   │
+│   ├── Controllers/
+│   │   ├── Controller.php
+│   │   │
+│   │   └── Api/
+│   │       │
+│   │       ├── Auth/
+│   │       │   ├── RegisterController.php
+│   │       │   ├── LoginController.php
+│   │       │   ├── LogoutController.php
+│   │       │   └── ProfileController.php
+│   │       │
+│   │       ├── Admin/
+│   │       │   ├── AdminUserController.php
+│   │       │   ├── AdminRoleController.php
+│   │       │   ├── AdminPermissionController.php
+│   │       │   ├── AdminBookController.php
+│   │       │   ├── AdminCategoryController.php
+│   │       │   ├── AdminAuthorController.php
+│   │       │   ├── AdminBorrowingController.php
+│   │       │   ├── AdminPaymentController.php
+│   │       │   ├── AdminNotificationController.php
+│   │       │   └── AdminReportController.php
+│   │       │
+│   │       └── User/
+│   │           ├── UserProfileController.php
+│   │           ├── UserBookController.php
+│   │           ├── UserBorrowingController.php
+│   │           ├── UserFavoriteController.php
+│   │           ├── UserNotificationController.php
+│   │           └── UserArchiveController.php
+│   │
+│   ├── Middleware/
+│   │   ├── HandleInertiaRequests.php
+│   │   └── ...
+│   │
+│   ├── Requests/
+│   │   │
+│   │   ├── Auth/
+│   │   │   ├── RegisterRequest.php
+│   │   │   └── LoginRequest.php
+│   │   │
+│   │   ├── Admin/
+│   │   │   ├── Users/
+│   │   │   │   ├── UserStoreRequest.php
+│   │   │   │   ├── UserUpdateRequest.php
+│   │   │   │   └── UserResetPasswordRequest.php
+│   │   │   │
+│   │   │   ├── Roles/
+│   │   │   │   ├── RoleStoreRequest.php
+│   │   │   │   └── RoleUpdateRequest.php
+│   │   │   │
+│   │   │   ├── Permissions/
+│   │   │   │   └── PermissionAssignRequest.php
+│   │   │   │
+│   │   │   ├── Books/
+│   │   │   │   ├── BookStoreRequest.php
+│   │   │   │   └── BookUpdateRequest.php
+│   │   │   │
+│   │   │   ├── Categories/
+│   │   │   │   ├── CategoryStoreRequest.php
+│   │   │   │   └── CategoryUpdateRequest.php
+│   │   │   │
+│   │   │   ├── Authors/
+│   │   │   │   ├── AuthorStoreRequest.php
+│   │   │   │   └── AuthorUpdateRequest.php
+│   │   │   │
+│   │   │   └── Borrowings/
+│   │   │       ├── BorrowingStatusRequest.php
+│   │   │       └── BorrowingPaymentStatusRequest.php
+│   │   │
+│   │   └── User/
+│   │       ├── ProfileUpdateRequest.php
+│   │       ├── Borrowing/
+│   │       │   ├── BorrowingStoreRequest.php
+│   │       │   └── BorrowingCancelRequest.php
+│   │       └── Favorite/
+│   │           └── FavoriteRequest.php
+│   │
+│   └── Resources/
+│       │
+│       ├── Auth/
+│       │   ├── AuthUserResource.php
+│       │   └── LoginResource.php
+│       │
+│       ├── Admin/
+│       │   ├── UserResource.php
+│       │   ├── RoleResource.php
+│       │   ├── PermissionResource.php
+│       │   ├── BookResource.php
+│       │   ├── CategoryResource.php
+│       │   ├── AuthorResource.php
+│       │   ├── BorrowingResource.php
+│       │   ├── PaymentResource.php
+│       │   └── ReportResource.php
+│       │
+│       └── User/
+│           ├── UserProfileResource.php
+│           ├── BookResource.php
+│           ├── BorrowingResource.php
+│           ├── FavoriteResource.php
+│           ├── NotificationResource.php
+│           └── ArchiveResource.php
+│
+├── Models/
+│   ├── User.php
+│   ├── Book.php
+│   ├── Category.php
+│   ├── Author.php
+│   ├── Borrowing.php
+│   ├── BorrowingItem.php
+│   ├── Payment.php
+│   ├── Favorite.php
+│   └── Notification.php
+│
+├── Providers/
+│   └── AppServiceProvider.php
+│
+├── QueryFilters/
+│   ├── UserFilter.php
+│   ├── BookFilter.php
+│   ├── CategoryFilter.php
+│   ├── AuthorFilter.php
+│   └── BorrowingFilter.php
+│
+├── Services/
+│   │
+│   ├── Auth/
+│   │   └── AuthService.php
+│   │
+│   ├── Users/
+│   │   └── UserService.php
+│   │
+│   ├── Roles/
+│   │   └── RoleService.php
+│   │
+│   ├── Permissions/
+│   │   └── PermissionService.php
+│   │
+│   ├── Books/
+│   │   └── BookService.php
+│   │
+│   ├── Categories/
+│   │   └── CategoryService.php
+│   │
+│   ├── Authors/
+│   │   └── AuthorService.php
+│   │
+│   ├── Borrowings/
+│   │   └── BorrowingService.php
+│   │
+│   ├── Payments/
+│   │   └── PaymentService.php
+│   │
+│   ├── Favorites/
+│   │   └── FavoriteService.php
+│   │
+│   ├── Notifications/
+│   │   └── NotificationService.php
+│   │
+│   └── Reports/
+│       └── ReportService.php
+│
+├── Traits/
+│   └── ApiResponser.php
+│
+└── Swagger/
+    └── OpenApiSpec.php
+
+
+زائر Guest
+- مشاهدة الكتب.
+- البحث بالعنوان والمؤلف.
+- مشاهدة تفاصيل الكتاب.
+- مشاهدة التصنيفات والمؤلفين.
+- مشاهدة توفر النسخ للاستعارة.
+
+
+مستخدم User
+
+كل صلاحيات الزائر، بالإضافة إلى:
+- طلب استعارة كتاب.
+- تحديد تاريخ الإرجاع.
+- إضافة كتاب للمفضلة.
+- مشاهدة طلبات الاستعارة.
+- إلغاء طلب ضمن الشروط.
+- مشاهدة سجل الاستعارات.
+- إدارة الملف الشخصي.
+- مشاهدة الإشعارات.
+
+
+أدمن Admin
+
+إدارة النظام والكتب والمستخدمين والطلبات والصلاحيات والتقارير.
