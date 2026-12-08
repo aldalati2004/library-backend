@@ -8,7 +8,7 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class BookFilter
 {
-    public function apply(QueryBuilder $query, $value)
+    public function apply(): QueryBuilder
     {
         return QueryBuilder::for(Book::class)
             ->allowedFilters(
@@ -19,7 +19,14 @@ class BookFilter
                 AllowedFilter::exact('category_id'),
                 AllowedFilter::exact('price'),
                 AllowedFilter::exact('stock_quantity'),
-            )->allowedSorts('id', 'title', 'price', 'stock_quantity', 'created_at')
+            )
+            ->allowedSorts(
+                'id',
+                'title',
+                'price',
+                'stock_quantity',
+                'created_at'
+            )
             ->defaultSort('-id');
     }
 }

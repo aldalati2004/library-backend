@@ -33,8 +33,9 @@ class UserUpdateRequest extends FormRequest
 
             'phone' => [
                 'sometimes',
+                'required',
                 'string',
-                'max:20',
+                'regex:/\A09[0-9]{8}\z/',
                 Rule::unique('users', 'phone')->ignore($userId),
             ],
 

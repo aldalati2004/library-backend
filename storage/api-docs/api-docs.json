@@ -322,6 +322,433 @@
                 ]
             }
         },
+        "/api/admin/books": {
+            "get": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Get all books",
+                "description": "Retrieve a paginated list of books with filtering and sorting.",
+                "operationId": "adminGetBooks",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "filter[title]",
+                        "in": "query",
+                        "description": "Search books by title",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "filter[author.name]",
+                        "in": "query",
+                        "description": "Search books by author name",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "filter[category.name]",
+                        "in": "query",
+                        "description": "Search books by category name",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "filter[author_id]",
+                        "in": "query",
+                        "description": "Filter books by author ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "filter[category_id]",
+                        "in": "query",
+                        "description": "Filter books by category ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "filter[price]",
+                        "in": "query",
+                        "description": "Filter books by exact price",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "filter[stock_quantity]",
+                        "in": "query",
+                        "description": "Filter books by exact stock quantity",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "description": "Sort books",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "id",
+                                "-id",
+                                "title",
+                                "-title",
+                                "price",
+                                "-price",
+                                "stock_quantity",
+                                "-stock_quantity",
+                                "created_at",
+                                "-created_at"
+                            ],
+                            "default": "-id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Books retrieved successfully"
+                    },
+                    "400": {
+                        "description": "Invalid filter or sort"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Create a new book",
+                "description": "Create a book with an existing author and category.",
+                "operationId": "adminCreateBook",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Clean Code"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "A handbook of agile software craftsmanship."
+                                    },
+                                    "author_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "category_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "price": {
+                                        "type": "number",
+                                        "format": "double",
+                                        "minimum": 0,
+                                        "maximum": 999999.99,
+                                        "example": 25.5
+                                    },
+                                    "stock_quantity": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2147483647,
+                                        "example": 10
+                                    }
+                                },
+                                "required": [
+                                    "title",
+                                    "author_id",
+                                    "category_id",
+                                    "price",
+                                    "stock_quantity"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Book created successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation errors"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/books/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Get book by ID",
+                "description": "Retrieve book details including author, category and images.",
+                "operationId": "adminGetBook",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Book retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Book not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Update an existing book",
+                "description": "Update book information. All fields are optional.",
+                "operationId": "adminUpdateBook",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Clean Code"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Updated book description."
+                                    },
+                                    "author_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "category_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "price": {
+                                        "type": "number",
+                                        "format": "double",
+                                        "minimum": 0,
+                                        "maximum": 999999.99,
+                                        "example": 30
+                                    },
+                                    "stock_quantity": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2147483647,
+                                        "example": 15
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Book updated successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Book not found"
+                    },
+                    "422": {
+                        "description": "Validation errors"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Delete a book",
+                "description": "Soft delete an existing book.",
+                "operationId": "adminDeleteBook",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Book deleted successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Book not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/books/{id}/restore": {
+            "post": {
+                "tags": [
+                    "Admin - Books"
+                ],
+                "summary": "Restore a deleted book",
+                "description": "Restore a soft-deleted book if its author and category are not deleted.",
+                "operationId": "adminRestoreBook",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Book restored successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Book not found or not deleted"
+                    },
+                    "422": {
+                        "description": "Cannot restore a book with a deleted author or category.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Cannot restore a book with a deleted author."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
         "/api/admin/categories": {
             "get": {
                 "tags": [
@@ -1014,11 +1441,6 @@
                             "schema": {
                                 "type": "object",
                                 "properties": {
-                                    "email": {
-                                        "type": "string",
-                                        "format": "email",
-                                        "example": "radoan@example.com"
-                                    },
                                     "phone": {
                                         "type": "string",
                                         "example": "1234567890"
@@ -1030,7 +1452,6 @@
                                     }
                                 },
                                 "required": [
-                                    "email",
                                     "phone",
                                     "password"
                                 ]
@@ -1157,11 +1578,6 @@
                                         "type": "string",
                                         "example": "0991234567"
                                     },
-                                    "email": {
-                                        "type": "string",
-                                        "format": "email",
-                                        "example": "radoan@example.com"
-                                    },
                                     "password": {
                                         "type": "string",
                                         "format": "password",
@@ -1246,6 +1662,10 @@
         {
             "name": "Admin - Authors",
             "description": "API Endpoints for Managing Authors"
+        },
+        {
+            "name": "Admin - Books",
+            "description": "API Endpoints for Managing Books"
         },
         {
             "name": "Admin - Categories",

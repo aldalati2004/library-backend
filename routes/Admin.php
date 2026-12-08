@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Admin\AdminAuthorController;
+use App\Http\Controllers\Api\Admin\AdminBookController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
@@ -31,9 +32,7 @@ Route::prefix('admin')
             ->middleware('can:users.reset-password')
             ->name('users.reset-password');
 
-
-
-
+        // ==================== Categories ====================
         Route::get('categories', [AdminCategoryController::class, 'index'])
             ->middleware('can:categories.view')
             ->name('categories.index');
@@ -83,4 +82,31 @@ Route::prefix('admin')
         Route::post('authors/{id}/restore', [AdminAuthorController::class, 'restore'])
             ->middleware('can:authors.restore')
             ->name('authors.restore');
+
+
+        // ==================== Books ====================
+
+        Route::get('books', [AdminBookController::class, 'index'])
+            ->middleware('can:books.view')
+            ->name('books.index');
+
+        Route::get('books/{id}', [AdminBookController::class, 'show'])
+            ->middleware('can:books.view')
+            ->name('books.show');
+
+        Route::post('books', [AdminBookController::class, 'store'])
+            ->middleware('can:books.create')
+            ->name('books.store');
+
+        Route::put('books/{id}', [AdminBookController::class, 'update'])
+            ->middleware('can:books.update')
+            ->name('books.update');
+
+        Route::delete('books/{id}', [AdminBookController::class, 'destroy'])
+            ->middleware('can:books.delete')
+            ->name('books.destroy');
+
+        Route::post('books/{id}/restore', [AdminBookController::class, 'restore'])
+            ->middleware('can:books.restore')
+            ->name('books.restore');
     });

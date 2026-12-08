@@ -20,14 +20,9 @@ use OpenApi\Attributes as OA;
     requestBody: new OA\RequestBody(
         required: true,
         content: new OA\JsonContent(
-            required: ['email','phone', 'password'],
+            required: ['phone', 'password'],
             properties: [
-                new OA\Property(
-                    property: 'email',
-                    type: 'string',
-                    format: 'email',
-                    example: 'radoan@example.com'
-                ),
+                
                 new OA\Property(
                     property: 'phone',
                     type: 'string',

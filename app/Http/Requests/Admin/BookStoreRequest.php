@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BookStoreRequest extends FormRequest
 {
@@ -27,11 +28,32 @@ class BookStoreRequest extends FormRequest
 
             'description' => ['nullable', 'string'],
 
-            'author_id' => ['required', 'integer', 'exists:authors,id'],
+            'author_id' => [
+                'required',
+                'integer',
+                Rule::exists('authors', 'id')->whereNull('deleted_at'),
+            ],
 
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'category_id' => [
+                'required',
+                'integer',
+                Rule::exists('categories', 'id')->whereNull('deleted_at'),
+            ],
 
-            'published_at' => ['nullable', 'date'],
+            'price' => [
+                'required',
+                'numeric',
+                'min:0',
+                'max:999999.99',
+                'decimal:0,2',
+            ],
+
+            'stock_quantity' => [
+                'required',
+                'integer',
+                'min:0',
+                'max:2147483647',
+            ],
         ];
     }
 }

@@ -23,15 +23,20 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => [
+                'required',
+                'string',
+                'regex:/\A09[0-9]{8}\z/',
+            ],
             'password' => ['required', 'string'],
         ];
     }
 
-     public function messages(): array
+    public function messages(): array
     {
         return [
             'phone.required' => 'Phone number is required.',
+            'phone.regex' => 'Please enter a valid Syrian mobile number starting with 09 and containing 10 digits.',
             'password.required' => 'Password is required.',
         ];
     }

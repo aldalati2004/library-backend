@@ -34,12 +34,7 @@ use OpenApi\Attributes as OA;
                     type: 'string',
                     example: '0991234567'
                 ),
-                new OA\Property(
-                    property: 'email',
-                    type: 'string',
-                    format: 'email',
-                    example: 'radoan@example.com'
-                ),
+                
                 new OA\Property(
                     property: 'password',
                     type: 'string',

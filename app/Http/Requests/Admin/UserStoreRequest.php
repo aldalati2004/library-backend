@@ -22,12 +22,17 @@ class UserStoreRequest extends FormRequest
      */
     public function rules(): array
     {
-         return [
+        return [
             'first_name' => ['required', 'string', 'max:255'],
 
             'last_name' => ['required', 'string', 'max:255'],
 
-            'phone' => ['required', 'string', 'max:20', 'unique:users,phone'],
+            'phone' => [
+                'required',
+                'string',
+                'regex:/\A09[0-9]{8}\z/',
+                'unique:users,phone',
+            ],
 
             'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
 

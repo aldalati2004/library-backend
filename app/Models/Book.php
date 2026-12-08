@@ -6,14 +6,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(
+#[Fillable([
     'author_id',
     'category_id',
     'title',
     'description',
     'price',
     'stock_quantity',
-)]
+])]
 
 class Book extends Model
 {

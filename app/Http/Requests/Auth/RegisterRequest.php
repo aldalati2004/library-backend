@@ -23,21 +23,27 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "first_name"=>"required|string|max:100",
-            "last_name"=>"required|string|max:100",
-            "phone"=>"required|string|max:20|unique:users,phone",
-            "email"=>"nullable|email|max:255|unique:users,email",
-            "password"=>['required','string','min:8','confirmed'],
+            "first_name" => "required|string|max:100",
+            "last_name" => "required|string|max:100",
+            'phone' => [
+                'required',
+                'string',
+                'regex:/\A09[0-9]{8}\z/',
+                'unique:users,phone',
+            ],
+            "email" => "nullable|email|max:255|unique:users,email",
+            "password" => ['required', 'string', 'min:8', 'confirmed'],
         ];
-
     }
 
-    public function messages(){
+    public function messages()
+    {
         return [
             'first_name.required' => 'First name is required.',
             'last_name.required' => 'Last name is required.',
             'phone.required' => 'Phone number is required.',
             'phone.unique' => 'This phone number is already registered.',
+            'phone.regex' => 'Please enter a valid Syrian mobile number starting with 09 and containing 10 digits.',
             'email.email' => 'Please enter a valid email address.',
             'email.unique' => 'This email is already registered.',
             'password.required' => 'Password is required.',
