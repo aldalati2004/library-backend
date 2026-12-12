@@ -14,6 +14,38 @@ class LoanResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'user_id' => $this->user_id,
+
+            'user' => $this->whenLoaded('user', fn() => [
+                'id' => $this->user->id,
+                'first_name' => $this->user->first_name,
+                'last_name' => $this->user->last_name,
+                'phone' => $this->user->phone,
+            ]),
+
+            'status' => $this->status,
+            'delivery_address' => $this->delivery_address,
+            'payment_method' => $this->payment_method,
+            'payment_status' => $this->payment_status,
+
+            'total_amount' => $this->whenLoaded(
+                'loanItems',
+                fn() => $this->loanItems->sum(
+                    fn($item) => $item->quantity * $item->unit_price
+                )
+            ),
+
+            'items' => LoanItemResource::collection(
+                $this->whenLoaded('loanItems')
+            ),
+
+            'sent_at' => $this->sent_at,
+            'received_at' => $this->received_at,
+            'returned_at' => $this->returned_at,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
     }
 }

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Admin\AdminBookController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
+use App\Http\Controllers\Api\Admin\AdminLoanController;
 
 Route::prefix('admin')
     ->name('admin.')
@@ -109,4 +110,31 @@ Route::prefix('admin')
         Route::post('books/{id}/restore', [AdminBookController::class, 'restore'])
             ->middleware('can:books.restore')
             ->name('books.restore');
+
+        Route::prefix('loans')->name('loans.')->group(function () {
+
+            Route::get('/', [AdminLoanController::class, 'index'])
+                ->middleware('can:loans.view')
+                ->name('index');
+
+            Route::get('/{id}', [AdminLoanController::class, 'show'])
+                ->middleware('can:loans.view')
+                ->name('show');
+
+            Route::patch('/{id}/send', [AdminLoanController::class, 'send'])
+                ->middleware('can:loans.send')
+                ->name('send');
+
+            Route::patch('/{id}/receive', [AdminLoanController::class, 'receive'])
+                ->middleware('can:loans.mark-received')
+                ->name('receive');
+
+            Route::patch('/{id}/return', [AdminLoanController::class, 'returnLoan'])
+                ->middleware('can:loans.return')
+                ->name('return');
+
+            Route::patch('/{id}/payment', [AdminLoanController::class, 'updatePayment'])
+                ->middleware('can:payments.update-status')
+                ->name('payment');
+        });
     });

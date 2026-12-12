@@ -1057,6 +1057,305 @@
                 ]
             }
         },
+        "/api/admin/loans": {
+            "get": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Get all loans",
+                "operationId": "adminGetLoans",
+                "parameters": [
+                    {
+                        "name": "filter[status]",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "preparing",
+                                "sent",
+                                "received",
+                                "returned"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter[payment_status]",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "paid",
+                                "unpaid"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter[user_id]",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "-created_at"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loans retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/loans/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Get loan details",
+                "operationId": "adminGetLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/loans/{id}/send": {
+            "patch": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Send loan and decrease book quantities",
+                "operationId": "adminSendLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan sent successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    },
+                    "422": {
+                        "description": "Invalid status or insufficient quantity"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/loans/{id}/receive": {
+            "patch": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Mark loan as received",
+                "operationId": "adminReceiveLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan received successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    },
+                    "422": {
+                        "description": "Loan must be sent first"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/loans/{id}/return": {
+            "patch": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Return loan and restore book quantities",
+                "operationId": "adminReturnLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan returned successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    },
+                    "422": {
+                        "description": "Loan must be received first"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/loans/{id}/payment": {
+            "patch": {
+                "tags": [
+                    "Admin - Loans"
+                ],
+                "summary": "Update loan payment status",
+                "operationId": "adminUpdateLoanPayment",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "payment_status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "paid",
+                                            "unpaid"
+                                        ],
+                                        "example": "paid"
+                                    }
+                                },
+                                "required": [
+                                    "payment_status"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Payment status updated successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
         "/api/admin/users": {
             "get": {
                 "tags": [
@@ -1670,6 +1969,10 @@
         {
             "name": "Admin - Categories",
             "description": "API Endpoints for Managing Categories"
+        },
+        {
+            "name": "Admin - Loans",
+            "description": "Admin endpoints for managing loans"
         },
         {
             "name": "Admin - Users",

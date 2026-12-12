@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Book extends Model
 {
     use SoftDeletes;
-    
+
     public function author()
     {
         return $this->belongsTo(Author::class);
@@ -38,6 +38,11 @@ class Book extends Model
     {
         return $this->hasOne(BookImage::class)
             ->where('is_primary', true);
+    }
+
+    public function loanItems()
+    {
+        return $this->hasMany(LoanItem::class);
     }
 
     protected function casts(): array

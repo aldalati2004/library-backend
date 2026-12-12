@@ -28,18 +28,20 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['first_name',
+#[Fillable([
+    'first_name',
     'last_name',
     'phone',
     'email',
     'password',
     'avatar',
-    'preferred_language', ])]
+    'preferred_language',
+])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory,HasRoles,Notifiable,SoftDeletes;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * Get the attributes that should be cast.
@@ -56,5 +58,8 @@ class User extends Authenticatable
         ];
     }
 
-    
+    public function loans()
+    {
+        return $this->hasMany(Loan::class);
+    }
 }
