@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Admin\AdminBookController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
+use App\Http\Controllers\Api\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\Admin\AdminLoanController;
 
 Route::prefix('admin')
@@ -137,4 +138,7 @@ Route::prefix('admin')
                 ->middleware('can:payments.update-status')
                 ->name('payment');
         });
+        Route::get('dashboard', [AdminDashboardController::class, 'index'])
+            ->middleware('can:dashboard.view')
+            ->name('dashboard.index');
     });
