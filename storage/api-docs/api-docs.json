@@ -1382,6 +1382,143 @@
                 ]
             }
         },
+        "/api/admin/payments": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Get all payments",
+                "operationId": "adminGetPayments",
+                "parameters": [
+                    {
+                        "name": "filter[payment_status]",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "paid",
+                                "unpaid"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter[payment_method]",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "cash"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter[user_id]",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "-created_at"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Payments retrieved successfully"
+                    },
+                    "400": {
+                        "description": "Invalid filter or sort"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/payments/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Get payment details by loan ID",
+                "operationId": "adminGetPayment",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Payment retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Payment not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/payments/statistics": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Get payment statistics",
+                "operationId": "adminGetPaymentStatistics",
+                "responses": {
+                    "200": {
+                        "description": "Statistics retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
         "/api/admin/users": {
             "get": {
                 "tags": [
@@ -2003,6 +2140,10 @@
         {
             "name": "Admin - Loans",
             "description": "Admin endpoints for managing loans"
+        },
+        {
+            "name": "Admin - Payments",
+            "description": "Admin endpoints for managing payments"
         },
         {
             "name": "Admin - Users",

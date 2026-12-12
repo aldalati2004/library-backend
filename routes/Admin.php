@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
 use App\Http\Controllers\Api\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\Admin\AdminLoanController;
+use App\Http\Controllers\Api\Admin\AdminPaymentController;
 
 Route::prefix('admin')
     ->name('admin.')
@@ -141,4 +142,20 @@ Route::prefix('admin')
         Route::get('dashboard', [AdminDashboardController::class, 'index'])
             ->middleware('can:dashboard.view')
             ->name('dashboard.index');
+
+        Route::prefix('payments')->name('payments.')->group(function () {
+
+            Route::get('/', [AdminPaymentController::class, 'index'])
+                ->middleware('can:payments.view')
+                ->name('index');
+
+            Route::get('/statistics', [AdminPaymentController::class, 'statistics'])
+                ->middleware('can:payments.view')
+                ->name('statistics');
+
+            Route::get('/{id}', [AdminPaymentController::class, 'show'])
+                ->whereNumber('id')
+                ->middleware('can:payments.view')
+                ->name('show');
+        });
     });
