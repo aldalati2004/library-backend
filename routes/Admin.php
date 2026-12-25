@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Admin\AdminCategoryController;
 use App\Http\Controllers\Api\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\Admin\AdminLoanController;
 use App\Http\Controllers\Api\Admin\AdminPaymentController;
+use App\Http\Controllers\Api\Admin\AdminReportController;
 
 Route::prefix('admin')
     ->name('admin.')
@@ -158,4 +159,7 @@ Route::prefix('admin')
                 ->middleware('can:payments.view')
                 ->name('show');
         });
+        Route::get('reports', [AdminReportController::class, 'index'])
+            ->middleware('can:reports.view')
+            ->name('reports.index');
     });
