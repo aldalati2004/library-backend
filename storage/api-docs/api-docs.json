@@ -2109,6 +2109,237 @@
                     }
                 }
             }
+        },
+        "/api/loans": {
+            "get": {
+                "tags": [
+                    "User - Loans"
+                ],
+                "summary": "Get my loans",
+                "description": "Returns the authenticated user's loans. Use status returned to view the loan archive.",
+                "operationId": "getMyLoans",
+                "parameters": [
+                    {
+                        "name": "filter[status]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "preparing",
+                                "sent",
+                                "received",
+                                "returned"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter[payment_status]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "paid",
+                                "unpaid"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "-created_at"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loans retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "User - Loans"
+                ],
+                "summary": "Create a loan",
+                "description": "Creates a loan containing one or more books. Stock is validated before creating the loan.",
+                "operationId": "createMyLoan",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "delivery_address": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Damascus, Syria"
+                                    },
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "book_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "example": 2
+                                                },
+                                                "return_date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2027-01-15"
+                                                }
+                                            },
+                                            "required": [
+                                                "book_id",
+                                                "quantity",
+                                                "return_date"
+                                            ]
+                                        },
+                                        "minItems": 1
+                                    }
+                                },
+                                "required": [
+                                    "delivery_address",
+                                    "items"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Loan created successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation error or insufficient stock"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/loans/{id}": {
+            "get": {
+                "tags": [
+                    "User - Loans"
+                ],
+                "summary": "Get my loan details",
+                "operationId": "getMyLoanById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/loans/{id}/receive": {
+            "patch": {
+                "tags": [
+                    "User - Loans"
+                ],
+                "summary": "Confirm loan delivery",
+                "description": "Changes the authenticated user's loan status from sent to received.",
+                "operationId": "receiveMyLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Loan received successfully"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Loan not found"
+                    },
+                    "422": {
+                        "description": "Loan must be sent first"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -2148,6 +2379,10 @@
         {
             "name": "Admin - Users",
             "description": "Admin endpoints for managing users"
+        },
+        {
+            "name": "User - Loans",
+            "description": "Manage authenticated user's library loans"
         },
         {
             "name": "Authentication",
