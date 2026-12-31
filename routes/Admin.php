@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin\AdminAuthorController;
 use App\Http\Controllers\Api\Admin\AdminBookController;
+use App\Http\Controllers\Api\Admin\AdminBookImageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
@@ -159,6 +160,29 @@ Route::prefix('admin')
                 ->middleware('can:payments.view')
                 ->name('show');
         });
+
+        Route::prefix('books/{bookId}/images')
+            ->name('books.images.')
+            ->group(function () {
+
+                Route::post('/', [AdminBookImageController::class, 'store'])
+                    ->whereNumber('bookId')
+                    ->middleware('can:books.update')
+                    ->name('store');
+
+                Route::patch('/{imageId}', [AdminBookImageController::class, 'update'])
+                    ->whereNumber('bookId')
+                    ->whereNumber('imageId')
+                    ->middleware('can:books.update')
+                    ->name('update');
+
+                Route::delete('/{imageId}', [AdminBookImageController::class, 'destroy'])
+                    ->whereNumber('bookId')
+                    ->whereNumber('imageId')
+                    ->middleware('can:books.update')
+                    ->name('destroy');
+            });
+
         Route::get('reports', [AdminReportController::class, 'index'])
             ->middleware('can:reports.view')
             ->name('reports.index');

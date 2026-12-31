@@ -12,7 +12,7 @@ class BookImageStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,17 @@ class BookImageStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'image' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+
+            'is_primary' => [
+                'sometimes',
+                'boolean',
+            ],
         ];
     }
 }

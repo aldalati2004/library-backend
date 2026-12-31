@@ -11,8 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class PaymentService
 {
-
-
     public function getAllPayments(PaymentFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()->with(['user', 'loanItems'])->paginate(10);

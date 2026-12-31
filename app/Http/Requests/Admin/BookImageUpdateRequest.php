@@ -12,7 +12,7 @@ class BookImageUpdateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,17 @@ class BookImageUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'is_primary' => [
+                'required_without:sort_order',
+                'boolean',
+            ],
+
+            'sort_order' => [
+                'required_without:is_primary',
+                'integer',
+                'min:0',
+                'max:2147483647',
+            ],
         ];
     }
 }
