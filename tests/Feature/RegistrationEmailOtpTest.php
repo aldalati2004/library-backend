@@ -6,6 +6,7 @@ use App\Mail\RegistrationCode;
 use App\Models\User;
 use App\Services\Auth\OtpService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -124,7 +125,7 @@ class RegistrationEmailOtpTest extends TestCase
 
     public function test_smtp_failure_does_not_create_an_account(): void
     {
-        Mail::swap(\Mockery::mock(\Illuminate\Mail\MailManager::class));
+        Mail::swap(\Mockery::mock(MailManager::class));
         Mail::shouldReceive('mailer')->with('smtp')->once()->andThrow(new TransportException('Simulated failure'));
         $this->postJson(self::ENDPOINT, $this->form)->assertStatus(503);
         $this->assertDatabaseCount('users', 0);

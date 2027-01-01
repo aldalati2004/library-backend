@@ -8,9 +8,7 @@
     "paths": {
         "/api/admin/authors": {
             "get": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Get all authors",
                 "description": "Retrieve a paginated list of authors with filtering and sorting.",
                 "operationId": "adminGetAuthors",
@@ -75,9 +73,7 @@
                 ]
             },
             "post": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Create a new author",
                 "operationId": "adminCreateAuthor",
                 "requestBody": {
@@ -97,9 +93,7 @@
                                         "example": "Egyptian novelist and writer."
                                     }
                                 },
-                                "required": [
-                                    "name"
-                                ]
+                                "required": ["name"]
                             }
                         }
                     },
@@ -128,9 +122,7 @@
         },
         "/api/admin/authors/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Get author by ID",
                 "operationId": "adminGetAuthor",
                 "parameters": [
@@ -165,9 +157,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Update an existing author",
                 "description": "Update author information.",
                 "operationId": "adminUpdateAuthor",
@@ -228,9 +218,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Delete an author",
                 "description": "Soft delete an author that has no non-deleted books.",
                 "operationId": "adminDeleteAuthor",
@@ -284,9 +272,7 @@
         },
         "/api/admin/authors/{id}/restore": {
             "post": {
-                "tags": [
-                    "Admin - Authors"
-                ],
+                "tags": ["Admin - Authors"],
                 "summary": "Restore a deleted author",
                 "description": "Restore a previously soft-deleted author.",
                 "operationId": "adminRestoreAuthor",
@@ -324,9 +310,7 @@
         },
         "/api/admin/books": {
             "get": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Get all books",
                 "description": "Retrieve a paginated list of books with filtering and sorting.",
                 "operationId": "adminGetBooks",
@@ -454,9 +438,7 @@
                 ]
             },
             "post": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Create a new book",
                 "description": "Create a book with an existing author and category.",
                 "operationId": "adminCreateBook",
@@ -533,9 +515,7 @@
         },
         "/api/admin/books/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Get book by ID",
                 "description": "Retrieve book details including author, category and images.",
                 "operationId": "adminGetBook",
@@ -571,9 +551,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Update an existing book",
                 "description": "Update book information. All fields are optional.",
                 "operationId": "adminUpdateBook",
@@ -655,9 +633,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Delete a book",
                 "description": "Soft delete an existing book.",
                 "operationId": "adminDeleteBook",
@@ -684,6 +660,9 @@
                     },
                     "404": {
                         "description": "Book not found"
+                    },
+                    "422": {
+                        "description": "Book has active loans"
                     }
                 },
                 "security": [
@@ -695,9 +674,7 @@
         },
         "/api/admin/books/{id}/restore": {
             "post": {
-                "tags": [
-                    "Admin - Books"
-                ],
+                "tags": ["Admin - Books"],
                 "summary": "Restore a deleted book",
                 "description": "Restore a soft-deleted book if its author and category are not deleted.",
                 "operationId": "adminRestoreBook",
@@ -751,9 +728,7 @@
         },
         "/api/admin/books/{bookId}/images": {
             "post": {
-                "tags": [
-                    "Admin - Book Images"
-                ],
+                "tags": ["Admin - Book Images"],
                 "summary": "Upload a book image",
                 "operationId": "adminStoreBookImage",
                 "parameters": [
@@ -778,16 +753,11 @@
                                     },
                                     "is_primary": {
                                         "type": "integer",
-                                        "enum": [
-                                            0,
-                                            1
-                                        ],
+                                        "enum": [0, 1],
                                         "example": 1
                                     }
                                 },
-                                "required": [
-                                    "image"
-                                ]
+                                "required": ["image"]
                             }
                         }
                     },
@@ -819,9 +789,7 @@
         },
         "/api/admin/books/{bookId}/images/{imageId}": {
             "patch": {
-                "tags": [
-                    "Admin - Book Images"
-                ],
+                "tags": ["Admin - Book Images"],
                 "summary": "Update book image",
                 "description": "Update primary image or image order. Provide at least one field.",
                 "operationId": "adminUpdateBookImage",
@@ -888,9 +856,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Admin - Book Images"
-                ],
+                "tags": ["Admin - Book Images"],
                 "summary": "Delete a book image",
                 "operationId": "adminDeleteBookImage",
                 "parameters": [
@@ -934,9 +900,7 @@
         },
         "/api/admin/categories": {
             "get": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Get all categories",
                 "description": "Retrieve a paginated list of categories with filtering and sorting.",
                 "operationId": "adminGetCategories",
@@ -991,9 +955,7 @@
                 ]
             },
             "post": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Create a new category",
                 "description": "Create a new book category.",
                 "operationId": "adminCreateCategory",
@@ -1014,9 +976,7 @@
                                         "example": "Programming and software development books."
                                     }
                                 },
-                                "required": [
-                                    "name"
-                                ]
+                                "required": ["name"]
                             }
                         }
                     },
@@ -1045,9 +1005,7 @@
         },
         "/api/admin/categories/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Get category by ID",
                 "description": "Retrieve a specific category by its ID.",
                 "operationId": "adminGetCategory",
@@ -1083,9 +1041,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Update an existing category",
                 "description": "Update category information.",
                 "operationId": "adminUpdateCategory",
@@ -1146,9 +1102,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Delete a category",
                 "description": "Soft delete a category that contains no active books.",
                 "operationId": "adminDeleteCategory",
@@ -1202,9 +1156,7 @@
         },
         "/api/admin/categories/{id}/restore": {
             "post": {
-                "tags": [
-                    "Admin - Categories"
-                ],
+                "tags": ["Admin - Categories"],
                 "summary": "Restore a deleted category",
                 "description": "Restore a previously soft-deleted category.",
                 "operationId": "adminRestoreCategory",
@@ -1242,9 +1194,7 @@
         },
         "/api/admin/dashboard": {
             "get": {
-                "tags": [
-                    "Admin - Dashboard"
-                ],
+                "tags": ["Admin - Dashboard"],
                 "summary": "Get dashboard statistics",
                 "description": "Returns statistics, borrowing activity, order statuses and recent orders.",
                 "operationId": "adminGetDashboard",
@@ -1268,9 +1218,7 @@
         },
         "/api/admin/loans": {
             "get": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Get all loans",
                 "operationId": "adminGetLoans",
                 "parameters": [
@@ -1292,10 +1240,7 @@
                         "in": "query",
                         "schema": {
                             "type": "string",
-                            "enum": [
-                                "paid",
-                                "unpaid"
-                            ]
+                            "enum": ["paid", "unpaid"]
                         }
                     },
                     {
@@ -1342,9 +1287,7 @@
         },
         "/api/admin/loans/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Get loan details",
                 "operationId": "adminGetLoan",
                 "parameters": [
@@ -1380,9 +1323,7 @@
         },
         "/api/admin/loans/{id}/send": {
             "patch": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Send loan and decrease book quantities",
                 "operationId": "adminSendLoan",
                 "parameters": [
@@ -1421,9 +1362,7 @@
         },
         "/api/admin/loans/{id}/receive": {
             "patch": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Mark loan as received",
                 "operationId": "adminReceiveLoan",
                 "parameters": [
@@ -1462,9 +1401,7 @@
         },
         "/api/admin/loans/{id}/return": {
             "patch": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Return loan and restore book quantities",
                 "operationId": "adminReturnLoan",
                 "parameters": [
@@ -1503,9 +1440,7 @@
         },
         "/api/admin/loans/{id}/payment": {
             "patch": {
-                "tags": [
-                    "Admin - Loans"
-                ],
+                "tags": ["Admin - Loans"],
                 "summary": "Update loan payment status",
                 "operationId": "adminUpdateLoanPayment",
                 "parameters": [
@@ -1526,16 +1461,11 @@
                                 "properties": {
                                     "payment_status": {
                                         "type": "string",
-                                        "enum": [
-                                            "paid",
-                                            "unpaid"
-                                        ],
+                                        "enum": ["paid", "unpaid"],
                                         "example": "paid"
                                     }
                                 },
-                                "required": [
-                                    "payment_status"
-                                ]
+                                "required": ["payment_status"]
                             }
                         }
                     },
@@ -1567,9 +1497,7 @@
         },
         "/api/admin/payments": {
             "get": {
-                "tags": [
-                    "Admin - Payments"
-                ],
+                "tags": ["Admin - Payments"],
                 "summary": "Get all payments",
                 "operationId": "adminGetPayments",
                 "parameters": [
@@ -1578,10 +1506,7 @@
                         "in": "query",
                         "schema": {
                             "type": "string",
-                            "enum": [
-                                "paid",
-                                "unpaid"
-                            ]
+                            "enum": ["paid", "unpaid"]
                         }
                     },
                     {
@@ -1589,9 +1514,7 @@
                         "in": "query",
                         "schema": {
                             "type": "string",
-                            "enum": [
-                                "cash"
-                            ]
+                            "enum": ["cash"]
                         }
                     },
                     {
@@ -1641,9 +1564,7 @@
         },
         "/api/admin/payments/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Payments"
-                ],
+                "tags": ["Admin - Payments"],
                 "summary": "Get payment details by loan ID",
                 "operationId": "adminGetPayment",
                 "parameters": [
@@ -1679,9 +1600,7 @@
         },
         "/api/admin/payments/statistics": {
             "get": {
-                "tags": [
-                    "Admin - Payments"
-                ],
+                "tags": ["Admin - Payments"],
                 "summary": "Get payment statistics",
                 "operationId": "adminGetPaymentStatistics",
                 "responses": {
@@ -1704,9 +1623,7 @@
         },
         "/api/admin/reports": {
             "get": {
-                "tags": [
-                    "Admin - Reports"
-                ],
+                "tags": ["Admin - Reports"],
                 "summary": "Get library reports",
                 "description": "Returns loan orders and borrowed books within the selected date range.",
                 "operationId": "adminGetReports",
@@ -1757,9 +1674,7 @@
         },
         "/api/admin/users": {
             "get": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Get all users",
                 "description": "Retrieve a paginated list of users.",
                 "operationId": "adminGetUsers",
@@ -1798,9 +1713,7 @@
                 ]
             },
             "post": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Create a new user",
                 "operationId": "adminCreateUser",
                 "requestBody": {
@@ -1877,9 +1790,7 @@
         },
         "/api/admin/users/{id}": {
             "get": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Get user by ID",
                 "description": "Retrieve a specific user by their ID.",
                 "operationId": "adminGetUser",
@@ -1916,9 +1827,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Update an existing user",
                 "operationId": "adminUpdateUser",
                 "parameters": [
@@ -1989,9 +1898,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Delete a user",
                 "operationId": "adminDeleteUser",
                 "parameters": [
@@ -2027,9 +1934,7 @@
         },
         "/api/admin/users/{id}/restore": {
             "post": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Restore a deleted user",
                 "description": "Restore a previously soft-deleted user.",
                 "operationId": "adminRestoreUser",
@@ -2066,9 +1971,7 @@
         },
         "/api/admin/users/{id}/reset-password": {
             "post": {
-                "tags": [
-                    "Admin - Users"
-                ],
+                "tags": ["Admin - Users"],
                 "summary": "Reset user password",
                 "description": "Reset the password of an existing user.",
                 "operationId": "adminResetUserPassword",
@@ -2127,9 +2030,7 @@
         },
         "/api/forgot-password": {
             "post": {
-                "tags": [
-                    "Authentication"
-                ],
+                "tags": ["Authentication"],
                 "summary": "Request password reset OTP",
                 "description": "Send a verification code to the verified email associated with the phone number.",
                 "operationId": "forgotPassword",
@@ -2145,9 +2046,7 @@
                                         "example": "0912345678"
                                     }
                                 },
-                                "required": [
-                                    "phone"
-                                ]
+                                "required": ["phone"]
                             }
                         }
                     },
@@ -2182,9 +2081,7 @@
         },
         "/api/login": {
             "post": {
-                "tags": [
-                    "Authentication"
-                ],
+                "tags": ["Authentication"],
                 "summary": "Login user",
                 "description": "Authenticate a user and generate an access token.",
                 "operationId": "login",
@@ -2196,7 +2093,7 @@
                                 "properties": {
                                     "phone": {
                                         "type": "string",
-                                        "example": "1234567890"
+                                        "example": "0912345678"
                                     },
                                     "password": {
                                         "type": "string",
@@ -2204,10 +2101,7 @@
                                         "example": "Password123"
                                     }
                                 },
-                                "required": [
-                                    "phone",
-                                    "password"
-                                ]
+                                "required": ["phone", "password"]
                             }
                         }
                     },
@@ -2252,15 +2146,16 @@
                     },
                     "422": {
                         "description": "Validation errors"
+                    },
+                    "429": {
+                        "description": "Too many login attempts"
                     }
                 }
             }
         },
         "/api/logout": {
             "post": {
-                "tags": [
-                    "Authentication"
-                ],
+                "tags": ["Authentication"],
                 "summary": "Logout user",
                 "description": "Revoke the current authenticated access token.",
                 "operationId": "logout",
@@ -2307,9 +2202,7 @@
         },
         "/api/register": {
             "post": {
-                "tags": [
-                    "Authentication"
-                ],
+                "tags": ["Authentication"],
                 "summary": "Register a new user",
                 "description": "Omit email to register immediately. With email, submit without otp to request a code, then repeat with the same phone, email and six-digit otp.",
                 "operationId": "register",
@@ -2443,9 +2336,7 @@
         },
         "/api/reset-password": {
             "post": {
-                "tags": [
-                    "Authentication"
-                ],
+                "tags": ["Authentication"],
                 "summary": "Reset password using OTP",
                 "description": "Verify the OTP, update the password and revoke all existing access tokens.",
                 "operationId": "resetPassword",
@@ -2537,9 +2428,7 @@
         },
         "/api/loans": {
             "get": {
-                "tags": [
-                    "User - Loans"
-                ],
+                "tags": ["User - Loans"],
                 "summary": "Get my loans",
                 "description": "Returns the authenticated user's loans. Use status returned to view the loan archive.",
                 "operationId": "getMyLoans",
@@ -2564,10 +2453,7 @@
                         "required": false,
                         "schema": {
                             "type": "string",
-                            "enum": [
-                                "paid",
-                                "unpaid"
-                            ]
+                            "enum": ["paid", "unpaid"]
                         }
                     },
                     {
@@ -2608,9 +2494,7 @@
                 ]
             },
             "post": {
-                "tags": [
-                    "User - Loans"
-                ],
+                "tags": ["User - Loans"],
                 "summary": "Create a loan",
                 "description": "Creates a loan containing one or more books. Stock is validated before creating the loan.",
                 "operationId": "createMyLoan",
@@ -2654,10 +2538,7 @@
                                         "minItems": 1
                                     }
                                 },
-                                "required": [
-                                    "delivery_address",
-                                    "items"
-                                ]
+                                "required": ["delivery_address", "items"]
                             }
                         }
                     },
@@ -2686,9 +2567,7 @@
         },
         "/api/loans/{id}": {
             "get": {
-                "tags": [
-                    "User - Loans"
-                ],
+                "tags": ["User - Loans"],
                 "summary": "Get my loan details",
                 "operationId": "getMyLoanById",
                 "parameters": [
@@ -2725,9 +2604,7 @@
         },
         "/api/loans/{id}/receive": {
             "patch": {
-                "tags": [
-                    "User - Loans"
-                ],
+                "tags": ["User - Loans"],
                 "summary": "Confirm loan delivery",
                 "description": "Changes the authenticated user's loan status from sent to received.",
                 "operationId": "receiveMyLoan",

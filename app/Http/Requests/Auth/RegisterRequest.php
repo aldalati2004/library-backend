@@ -2,10 +2,16 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Services\Auth\AuthService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * @phpstan-import-type RegisterData from AuthService
+ *
+ * @method ($key is null ? RegisterData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
+ */
 class RegisterRequest extends FormRequest
 {
     /**
@@ -32,8 +38,8 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "first_name" => "required|string|max:100",
-            "last_name" => "required|string|max:100",
+            'first_name' => 'required|string|max:100',
+            'last_name' => 'required|string|max:100',
             'phone' => [
                 'required',
                 'string',
@@ -42,7 +48,7 @@ class RegisterRequest extends FormRequest
             ],
             'email' => ['nullable', 'string', 'email:rfc', 'max:254', 'unique:users,email'],
             'otp' => ['nullable', Rule::prohibitedIf(! $this->filled('email')), 'string', 'regex:/\A[0-9]{6}\z/'],
-            "password" => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
 

@@ -2,10 +2,16 @@
 
 namespace App\Services\Books;
 
+use App\Enums\LoanStatus;
 use App\Exceptions\BusinessException;
 use App\Models\Book;
-use Nette\Schema\ValidationException;
+use App\QueryFilters\BookFilter;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
+/**
+ * @phpstan-type BookStoreData array{title: string, description?: string|null, author_id: int|numeric-string, category_id: int|numeric-string, price: numeric, stock_quantity: int|numeric-string}
+ */
 class BookService
 {
     /**
@@ -13,7 +19,10 @@ class BookService
      */
     public function __construct() {}
 
-    public function paginate($filters)
+    /**
+     * @return LengthAwarePaginator<int, Book>
+     */
+    public function paginate(BookFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()
             ->with(['author', 'category', 'images'])
@@ -27,6 +36,9 @@ class BookService
             ->findOrFail($id);
     }
 
+    /**
+     * @param  BookStoreData  $data
+     */
     public function createBook(array $data): Book
     {
         $book = Book::create($data);
@@ -34,6 +46,9 @@ class BookService
         return $book->load(['author', 'category', 'images']);
     }
 
+    /**
+     * @param  array{title?: string, description?: string|null, author_id?: int|numeric-string, category_id?: int|numeric-string, price?: numeric, stock_quantity?: int|numeric-string}  $data
+     */
     public function updateBook(int $id, array $data): Book
     {
         $book = $this->getBookById($id);
@@ -45,8 +60,15 @@ class BookService
 
     public function deleteBook(int $id): void
     {
-        $book = $this->getBookById($id);
-        $book->delete();
+        DB::transaction(function () use ($id): void {
+            $book = Book::lockForUpdate()->findOrFail($id);
+            if ($book->loanItems()->whereHas('loan', fn ($query) => $query
+                ->where('status', '!=', LoanStatus::Returned->value))->exists()) {
+                throw new BusinessException('Cannot delete a book with active loans.');
+            }
+
+            $book->delete();
+        });
     }
 
     public function restoreBook(int $id): void

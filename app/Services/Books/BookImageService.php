@@ -4,12 +4,16 @@ namespace App\Services\Books;
 
 use App\Models\Book;
 use App\Models\BookImage;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Throwable;
 
+/**
+ * @phpstan-type BookImageStoreData array{image: UploadedFile, is_primary?: bool|0|1|'0'|'1'}
+ */
 class BookImageService
 {
     /**
@@ -17,13 +21,16 @@ class BookImageService
      */
     public function __construct() {}
 
+    /**
+     * @param  BookImageStoreData  $data
+     */
     public function storeImage(int $bookId, array $data): BookImage
     {
         $path = null;
         try {
             return DB::transaction(function () use ($bookId, $data, &$path) {
                 $book = Book::lockForUpdate()->findOrFail($bookId);
-                $isPrimary = ! $book->images()->exists()|| (bool) ($data['is_primary'] ?? false);
+                $isPrimary = ! $book->images()->exists() || (bool) ($data['is_primary'] ?? false);
                 $sortOrder = $book->images()->max('sort_order');
                 $path = $data['image']->store("books/{$book->id}", 'public');
 
@@ -32,10 +39,10 @@ class BookImageService
                 }
 
                 if ($isPrimary) {
-                    $book->images()->update(['is_primary' => false,]);
+                    $book->images()->update(['is_primary' => false]);
                 }
 
-                return $book->images()->create(['image_path' => $path, 'is_primary' => $isPrimary,'sort_order' => $sortOrder === null ? 0: $sortOrder + 1,]);
+                return $book->images()->create(['image_path' => $path, 'is_primary' => $isPrimary, 'sort_order' => $sortOrder === null ? 0 : $sortOrder + 1]);
             });
         } catch (Throwable $e) {
             if (is_string($path)) {
@@ -46,6 +53,9 @@ class BookImageService
         }
     }
 
+    /**
+     * @param  array{is_primary?: bool|0|1|'0'|'1', sort_order?: int|numeric-string}  $data
+     */
     public function updateImage(int $bookId, int $imageId, array $data): BookImage
     {
         return DB::transaction(function () use ($bookId, $imageId, $data) {
@@ -53,12 +63,13 @@ class BookImageService
             $image = $book->images()->findOrFail($imageId);
             if (array_key_exists('is_primary', $data)) {
                 if ((bool) $data['is_primary']) {
-                    $book->images()->where('id', '!=', $image->id)->update(['is_primary' => false,]);
+                    $book->images()->where('id', '!=', $image->id)->update(['is_primary' => false]);
                 } elseif ($image->is_primary) {
-                    throw ValidationException::withMessages(['is_primary' => ['Select another image as the primary image first.',],]);
+                    throw ValidationException::withMessages(['is_primary' => ['Select another image as the primary image first.']]);
                 }
             }
             $image->update($data);
+
             return $image->refresh();
         });
     }

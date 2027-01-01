@@ -2,9 +2,13 @@
 
 namespace App\Http\Resources\User;
 
+use App\Models\LoanItem;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @mixin LoanItem
+ */
 class LoanItemResource extends JsonResource
 {
     /**
@@ -20,7 +24,7 @@ class LoanItemResource extends JsonResource
 
             'book_title' => $this->whenLoaded(
                 'book',
-                fn() => $this->book?->title
+                fn () => $this->book?->title
             ),
 
             'quantity' => $this->quantity,

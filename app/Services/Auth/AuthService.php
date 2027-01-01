@@ -6,11 +6,17 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @phpstan-type RegisterData array{first_name: string, last_name: string, phone: string, password: string, email?: string|null, otp?: string|null}
+ */
 class AuthService
 {
     public function __construct(private readonly OtpService $codes) {}
 
     // A null result means a challenge was sent and no user was created.
+    /**
+     * @param  RegisterData  $data
+     */
     public function registerUser(array $data): ?User
     {
         $email = $data['email'] ?? null;

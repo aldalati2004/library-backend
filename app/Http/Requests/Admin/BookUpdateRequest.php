@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BookUpdateRequest extends FormRequest
 {
@@ -23,16 +24,18 @@ class BookUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            
+
             'title' => ['sometimes', 'required', 'string', 'max:255'],
 
             'description' => ['sometimes', 'nullable', 'string'],
 
-            'author_id' => ['sometimes', 'required', 'integer', 'exists:authors,id'],
+            'author_id' => ['sometimes', 'required', 'integer', Rule::exists('authors', 'id')->whereNull('deleted_at')],
 
-            'category_id' => ['sometimes', 'required', 'integer', 'exists:categories,id'],
+            'category_id' => ['sometimes', 'required', 'integer', Rule::exists('categories', 'id')->whereNull('deleted_at')],
 
-            'published_at' => ['sometimes', 'nullable', 'date'],
+            'price' => ['sometimes', 'required', 'numeric', 'min:0', 'max:999999.99', 'decimal:0,2'],
+
+            'stock_quantity' => ['sometimes', 'required', 'integer', 'min:0', 'max:2147483647'],
         ];
     }
 }

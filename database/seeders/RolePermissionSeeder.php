@@ -123,7 +123,7 @@ class RolePermissionSeeder extends Seeder
         ];
 
         $roles = [
-            
+
             'admin' => $permissions,
 
             // Librarian operates the library, without access management.
@@ -177,7 +177,9 @@ class RolePermissionSeeder extends Seeder
 
                 foreach ($roles as $roleName => $rolePermissions) {
                     $role = Role::findOrCreate($roleName, $guard);
-                    $role->syncPermissions($rolePermissions);
+                    if ($role->wasRecentlyCreated) {
+                        $role->givePermissionTo($rolePermissions);
+                    }
                 }
             });
         } finally {

@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\LoanStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-use App\Enums\LoanStatus;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'user_id',
@@ -18,12 +20,18 @@ use App\Enums\LoanStatus;
 ])]
 class Loan extends Model
 {
-    public function user()
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function loanItems()
+    /**
+     * @return HasMany<LoanItem, $this>
+     */
+    public function loanItems(): HasMany
     {
         return $this->hasMany(LoanItem::class);
     }

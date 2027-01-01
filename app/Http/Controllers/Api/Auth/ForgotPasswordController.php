@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Jobs\SendPasswordResetCode;
+use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
-
 
 #[OA\Post(
     path: '/api/forgot-password',
@@ -56,7 +56,7 @@ use OpenApi\Attributes as OA;
 
 class ForgotPasswordController extends Controller
 {
-    public function forgotPassword(ForgotPasswordRequest $request)
+    public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
         $data = $request->validated();
 

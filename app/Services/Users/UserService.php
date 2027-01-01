@@ -5,11 +5,18 @@ namespace App\Services\Users;
 use App\Exceptions\BusinessException;
 use App\Models\User;
 use App\QueryFilters\UserFilter;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @phpstan-type UserStoreData array{first_name: string, last_name: string, phone: string, email?: string|null, avatar?: string|null, preferred_language?: string, password: string}
+ */
 class UserService
 {
-    public function paginate(UserFilter $filters)
+    /**
+     * @return LengthAwarePaginator<int, User>
+     */
+    public function paginate(UserFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()
             ->paginate(10)
@@ -21,6 +28,9 @@ class UserService
         return User::query()->findOrFail($id);
     }
 
+    /**
+     * @param  UserStoreData  $data
+     */
     public function createUser(array $data): User
     {
         return DB::transaction(function () use ($data) {
@@ -33,6 +43,9 @@ class UserService
         });
     }
 
+    /**
+     * @param  array{first_name?: string, last_name?: string, phone?: string, email?: string|null, avatar?: string|null, preferred_language?: string}  $data
+     */
     public function updateUser(int $id, array $data): User
     {
         $user = $this->getUserById($id);
@@ -65,10 +78,15 @@ class UserService
 
     public function resetPassword(int $id, string $password): void
     {
-        $user = $this->getUserById($id);
+        DB::transaction(function () use ($id, $password): void {
+            $user = User::lockForUpdate()->findOrFail($id);
+            $user->password = $password;
+            $user->remember_token = null;
+            if (! $user->save()) {
+                throw new \RuntimeException('Password update failed.');
+            }
 
-        $user->update([
-            'password' => $password,
-        ]);
+            $user->tokens()->delete();
+        });
     }
 }

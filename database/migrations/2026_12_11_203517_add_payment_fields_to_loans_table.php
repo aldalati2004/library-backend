@@ -25,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('loans', function (Blueprint $table) {
-            $table->dropColumn(['payment_method', 'payment_status',]);
+            $table->dropColumn(['payment_method', 'payment_status']);
             $table->string('status', 20)->default('pending')->change();
         });
     }

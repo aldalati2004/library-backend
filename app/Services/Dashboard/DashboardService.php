@@ -5,13 +5,17 @@ namespace App\Services\Dashboard;
 use App\Enums\LoanStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Book;
-use App\Models\User;
 use App\Models\Loan;
 use App\Models\LoanItem;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class DashboardService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function getDashboard(): array
     {
         return [
@@ -23,6 +27,9 @@ class DashboardService
     }
 
     // الإحصائيات الأساسية
+    /**
+     * @return array<string, int|string>
+     */
     private function getStatistics(): array
     {
         return [
@@ -68,6 +75,9 @@ class DashboardService
     }
 
     // نشاط الاستعارات خلال آخر 7 أيام
+    /**
+     * @return list<array{date: string, orders: int, borrowed_books: int}>
+     */
     private function getBorrowingActivity(): array
     {
         $activity = [];
@@ -96,6 +106,9 @@ class DashboardService
     }
 
     // عدد الطلبات حسب الحالة
+    /**
+     * @return list<array{status: string, count: int}>
+     */
     private function getOrderStatus(): array
     {
         $statuses = [];
@@ -115,7 +128,10 @@ class DashboardService
     }
 
     // أحدث 5 طلبات استعارة
-    private function getRecentOrders()
+    /**
+     * @return Collection<int, Loan>
+     */
+    private function getRecentOrders(): Collection
     {
         return Loan::with(['user', 'loanItems.book'])
             ->latest('created_at')

@@ -5,11 +5,17 @@ namespace App\Services\Categories;
 use App\Exceptions\BusinessException;
 use App\Models\Category;
 use App\QueryFilters\CategoryFilter;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Pagination\LengthAwarePaginator;
 
+/**
+ * @phpstan-type CategoryStoreData array{name: string, description?: string|null}
+ */
 class CategoryService
 {
-    public function paginate(CategoryFilter $filters)
+    /**
+     * @return LengthAwarePaginator<int, Category>
+     */
+    public function paginate(CategoryFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()
             ->paginate(10)
@@ -21,11 +27,17 @@ class CategoryService
         return Category::query()->findOrFail($id);
     }
 
+    /**
+     * @param  CategoryStoreData  $data
+     */
     public function createCategory(array $data): Category
     {
         return Category::create($data);
     }
 
+    /**
+     * @param  array{name?: string, description?: string|null}  $data
+     */
     public function updateCategory(int $id, array $data): Category
     {
         $category = $this->getCategoryById($id);
