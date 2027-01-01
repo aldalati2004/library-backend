@@ -2125,6 +2125,61 @@
                 ]
             }
         },
+        "/api/forgot-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Request password reset OTP",
+                "description": "Send a verification code to the verified email associated with the phone number.",
+                "operationId": "forgotPassword",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "pattern": "^09[0-9]{8}$",
+                                        "example": "0912345678"
+                                    }
+                                },
+                                "required": [
+                                    "phone"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "description": "Request accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "If an eligible account exists, a verification code will be sent."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation errors"
+                    },
+                    "429": {
+                        "description": "Too many requests"
+                    }
+                },
+                "security": []
+            }
+        },
         "/api/login": {
             "post": {
                 "tags": [
@@ -2256,7 +2311,7 @@
                     "Authentication"
                 ],
                 "summary": "Register a new user",
-                "description": "Create a new user account.",
+                "description": "Omit email to register immediately. With email, submit without otp to request a code, then repeat with the same phone, email and six-digit otp.",
                 "operationId": "register",
                 "requestBody": {
                     "content": {
@@ -2275,6 +2330,16 @@
                                     "phone": {
                                         "type": "string",
                                         "example": "0991234567"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "nullable": true
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "description": "Only on the confirmation request. Keep leading zeros.",
+                                        "pattern": "^[0-9]{6}$"
                                     },
                                     "password": {
                                         "type": "string",
@@ -2319,6 +2384,36 @@
                             }
                         }
                     },
+                    "202": {
+                        "description": "Verification code sent. No account created yet.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "verification_required": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "expires_in": {
+                                            "type": "integer",
+                                            "example": 300
+                                        },
+                                        "resend_after": {
+                                            "type": "integer",
+                                            "example": 60
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded. See Retry-After."
+                    },
+                    "503": {
+                        "description": "Verification temporarily unavailable."
+                    },
                     "422": {
                         "description": "Validation errors",
                         "content": {
@@ -2344,6 +2439,100 @@
                         }
                     }
                 }
+            }
+        },
+        "/api/reset-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Reset password using OTP",
+                "description": "Verify the OTP, update the password and revoke all existing access tokens.",
+                "operationId": "resetPassword",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "0912345678"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "pattern": "^[0-9]{6}$",
+                                        "example": "123456"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "minLength": 8,
+                                        "example": "NewPassword@123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "NewPassword@123"
+                                    }
+                                },
+                                "required": [
+                                    "phone",
+                                    "otp",
+                                    "password",
+                                    "password_confirmation"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Password reset successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Password reset successfully."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid OTP, expired OTP or validation errors",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Invalid or expired verification code."
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": {
+                                                "otp": [
+                                                    "Invalid or expired verification code."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests"
+                    }
+                },
+                "security": []
             }
         },
         "/api/loans": {
