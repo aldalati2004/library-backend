@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
@@ -19,28 +22,43 @@ class Book extends Model
 {
     use SoftDeletes;
 
-    public function author()
+    /**
+     * @return BelongsTo<Author, $this>
+     */
+    public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);
     }
 
-    public function category()
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function images()
+    /**
+     * @return HasMany<BookImage, $this>
+     */
+    public function images(): HasMany
     {
         return $this->hasMany(BookImage::class)->orderBy('sort_order');
     }
 
-    public function primaryImage()
+    /**
+     * @return HasOne<BookImage, $this, BookImage|null>
+     */
+    public function primaryImage(): HasOne
     {
         return $this->hasOne(BookImage::class)
             ->where('is_primary', true);
     }
 
-    public function loanItems()
+    /**
+     * @return HasMany<LoanItem, $this>
+     */
+    public function loanItems(): HasMany
     {
         return $this->hasMany(LoanItem::class);
     }

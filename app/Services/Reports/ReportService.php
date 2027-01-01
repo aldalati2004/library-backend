@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function getReport(string $fromDate, string $toDate): array
     {
         $orders = Loan::query()

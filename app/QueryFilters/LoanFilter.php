@@ -13,6 +13,9 @@ class LoanFilter
      */
     public function __construct() {}
 
+    /**
+     * @return QueryBuilder<Loan>
+     */
     public function apply(): QueryBuilder
     {
         return QueryBuilder::for(Loan::class)

@@ -3,13 +3,13 @@
 use App\Http\Controllers\Api\Admin\AdminAuthorController;
 use App\Http\Controllers\Api\Admin\AdminBookController;
 use App\Http\Controllers\Api\Admin\AdminBookImageController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminCategoryController;
 use App\Http\Controllers\Api\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\Admin\AdminLoanController;
 use App\Http\Controllers\Api\Admin\AdminPaymentController;
 use App\Http\Controllers\Api\Admin\AdminReportController;
+use App\Http\Controllers\Api\Admin\AdminUserController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')
     ->name('admin.')
@@ -19,21 +19,26 @@ Route::prefix('admin')
             ->middleware('can:users.view')
             ->name('users.index');
         Route::get('users/{id}', [AdminUserController::class, 'show'])
+            ->whereNumber('id')
             ->middleware('can:users.view')
             ->name('users.show');
         Route::post('users', [AdminUserController::class, 'store'])
             ->middleware('can:users.create')
             ->name('users.store');
         Route::put('users/{id}', [AdminUserController::class, 'update'])
+            ->whereNumber('id')
             ->middleware('can:users.update')
             ->name('users.update');
         Route::delete('users/{id}', [AdminUserController::class, 'destroy'])
+            ->whereNumber('id')
             ->middleware('can:users.delete')
             ->name('users.destroy');
         Route::post('users/{id}/restore', [AdminUserController::class, 'restore'])
+            ->whereNumber('id')
             ->middleware('can:users.restore')
             ->name('users.restore');
         Route::post('users/{id}/reset-password', [AdminUserController::class, 'resetPassword'])
+            ->whereNumber('id')
             ->middleware('can:users.reset-password')
             ->name('users.reset-password');
 
@@ -87,7 +92,6 @@ Route::prefix('admin')
         Route::post('authors/{id}/restore', [AdminAuthorController::class, 'restore'])
             ->middleware('can:authors.restore')
             ->name('authors.restore');
-
 
         // ==================== Books ====================
 

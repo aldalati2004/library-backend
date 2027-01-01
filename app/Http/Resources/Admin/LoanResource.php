@@ -2,9 +2,13 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Models\Loan;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @mixin Loan
+ */
 class LoanResource extends JsonResource
 {
     /**
@@ -18,7 +22,7 @@ class LoanResource extends JsonResource
             'id' => $this->id,
             'user_id' => $this->user_id,
 
-            'user' => $this->whenLoaded('user', fn() => [
+            'user' => $this->whenLoaded('user', fn () => [
                 'id' => $this->user->id,
                 'first_name' => $this->user->first_name,
                 'last_name' => $this->user->last_name,
@@ -32,8 +36,8 @@ class LoanResource extends JsonResource
 
             'total_amount' => $this->whenLoaded(
                 'loanItems',
-                fn() => $this->loanItems->sum(
-                    fn($item) => $item->quantity * $item->unit_price
+                fn () => $this->loanItems->sum(
+                    fn ($item) => $item->quantity * $item->unit_price
                 )
             ),
 

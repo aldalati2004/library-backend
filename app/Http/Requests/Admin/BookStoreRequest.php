@@ -2,10 +2,16 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Services\Books\BookService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * @phpstan-import-type BookStoreData from BookService
+ *
+ * @method ($key is null ? BookStoreData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
+ */
 class BookStoreRequest extends FormRequest
 {
     /**

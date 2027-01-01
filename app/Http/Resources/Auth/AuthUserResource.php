@@ -2,10 +2,13 @@
 
 namespace App\Http\Resources\Auth;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 
+/**
+ * @mixin User
+ */
 class AuthUserResource extends JsonResource
 {
     /**
@@ -19,7 +22,7 @@ class AuthUserResource extends JsonResource
             'id' => $this->id,
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
-            'full_name' => $this->full_name,
+            'full_name' => trim($this->first_name.' '.$this->last_name),
             'phone' => $this->phone,
             'email' => $this->email,
             'avatar' => $this->avatar,
@@ -27,14 +30,5 @@ class AuthUserResource extends JsonResource
             'role' => $this->getRoleNames()->first(),
             'created_at' => $this->created_at,
         ];
-    }
-
-     protected function fullName(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => trim(
-                $this->first_name . ' ' . $this->last_name
-            ),
-        );
     }
 }

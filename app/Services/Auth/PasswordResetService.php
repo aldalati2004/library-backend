@@ -2,8 +2,8 @@
 
 namespace App\Services\Auth;
 
-use App\Models\User;
 use App\Enums\OtpPurpose;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -15,6 +15,9 @@ class PasswordResetService
         private readonly OtpService $otpService
     ) {}
 
+    /**
+     * @return Builder<User>
+     */
     private function eligibleUsers(string $phone): Builder
     {
         return User::query()

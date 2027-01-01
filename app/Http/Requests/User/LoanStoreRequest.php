@@ -2,10 +2,16 @@
 
 namespace App\Http\Requests\User;
 
+use App\Services\Loans\LoanService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * @phpstan-import-type LoanStoreData from LoanService
+ *
+ * @method ($key is null ? LoanStoreData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
+ */
 class LoanStoreRequest extends FormRequest
 {
     /**
@@ -39,13 +45,13 @@ class LoanStoreRequest extends FormRequest
                 'required',
                 'integer',
                 'min:1',
-                'max:2147483647'
+                'max:2147483647',
             ],
 
             'items.*.return_date' => [
                 'required',
                 'date_format:Y-m-d',
-                'after:today'
+                'after:today',
             ],
         ];
     }

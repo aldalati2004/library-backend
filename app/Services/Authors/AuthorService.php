@@ -5,11 +5,17 @@ namespace App\Services\Authors;
 use App\Exceptions\BusinessException;
 use App\Models\Author;
 use App\QueryFilters\AuthorFilter;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Pagination\LengthAwarePaginator;
 
+/**
+ * @phpstan-type AuthorStoreData array{name: string, bio?: string|null}
+ */
 class AuthorService
 {
-    public function paginate(AuthorFilter $filters)
+    /**
+     * @return LengthAwarePaginator<int, Author>
+     */
+    public function paginate(AuthorFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()
             ->paginate(10)
@@ -21,11 +27,17 @@ class AuthorService
         return Author::query()->findOrFail($id);
     }
 
+    /**
+     * @param  AuthorStoreData  $data
+     */
     public function createAuthor(array $data): Author
     {
         return Author::create($data);
     }
 
+    /**
+     * @param  array{name?: string, bio?: string|null}  $data
+     */
     public function updateAuthor(int $id, array $data): Author
     {
         $author = $this->getAuthorById($id);
@@ -44,7 +56,6 @@ class AuthorService
                 'Cannot delete an author that has books.'
             );
         }
-
 
         $author->delete();
     }

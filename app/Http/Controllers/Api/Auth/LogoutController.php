@@ -3,16 +3,12 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
 
-
-
 class LogoutController extends Controller
 {
-
-
-
     #[OA\Post(
         path: '/api/logout',
         operationId: 'logout',
@@ -49,8 +45,7 @@ class LogoutController extends Controller
             ),
         ]
     )]
-
-    public function logout(Request $request)
+    public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
 

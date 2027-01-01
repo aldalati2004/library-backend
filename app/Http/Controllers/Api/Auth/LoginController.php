@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use OpenApi\Attributes as OA;
-
-
 
 #[OA\Post(
     path: '/api/login',
@@ -22,11 +22,11 @@ use OpenApi\Attributes as OA;
         content: new OA\JsonContent(
             required: ['phone', 'password'],
             properties: [
-                
+
                 new OA\Property(
                     property: 'phone',
                     type: 'string',
-                    example: '1234567890'
+                    example: '0912345678'
                 ),
                 new OA\Property(
                     property: 'password',
@@ -73,36 +73,27 @@ use OpenApi\Attributes as OA;
             response: 422,
             description: 'Validation errors'
         ),
+        new OA\Response(response: 429, description: 'Too many login attempts'),
     ]
 )]
 
-
-
 class LoginController extends Controller
 {
-   public function login(LoginRequest $request)
-{
-    $data = $request->validated();
+    public function login(LoginRequest $request): JsonResponse
+    {
+        $data = $request->validated();
 
-    $user = User::where('phone', $data['phone'])->first();
+        return DB::transaction(function () use ($data) {
+            $user = User::where('phone', $data['phone'])->lockForUpdate()->first();
 
-    if (! $user || ! Hash::check(
-        $data['password'],
-        $user->password
-    )) {
-        return response()->json([
-            'message' => 'Invalid credentials',
-        ], 401);
+            if (! $user || $user->status !== 'active' || ! Hash::check($data['password'], $user->password)) {
+                return response()->json(['message' => 'Invalid credentials'], 401);
+            }
+
+            return response()->json(new LoginResource([
+                'access_token' => $user->createToken('auth_token')->plainTextToken,
+                'user' => $user,
+            ]));
+        });
     }
-
-    $token = $user->createToken('auth_token')->plainTextToken;
-
-    return response()->json(
-        new LoginResource([
-            'access_token' => $token,
-            'user' => $user,
-        ]),
-        200
-    );
-}
 }

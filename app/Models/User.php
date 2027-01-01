@@ -3,14 +3,15 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -22,11 +23,11 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string | null $email
  * @property string|null $avatar
  * @property string|null $preferred_language
- * @property Carbon|null $email_verified_at
+ * @property CarbonInterface|null $email_verified_at
  * @property string $password
  * @property string|null $remember_token
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
  */
 #[Fillable([
     'first_name',
@@ -60,6 +61,16 @@ class User extends Authenticatable
 
     protected static function booted(): void
     {
+        static::updated(function (User $user): void {
+            if ($user->wasChanged('status')) {
+                $user->tokens()->delete();
+            }
+        });
+
+        static::deleted(function (User $user): void {
+            $user->tokens()->delete();
+        });
+
         static::updating(function (User $user): void {
             if ($user->isDirty('email')) {
                 $user->email_verified_at = null;
@@ -67,7 +78,10 @@ class User extends Authenticatable
         });
     }
 
-    public function loans()
+    /**
+     * @return HasMany<Loan, $this>
+     */
+    public function loans(): HasMany
     {
         return $this->hasMany(Loan::class);
     }

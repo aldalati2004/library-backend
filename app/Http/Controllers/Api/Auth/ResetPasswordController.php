@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Services\Auth\PasswordResetService;
+use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Post(
@@ -21,7 +22,7 @@ use OpenApi\Attributes as OA;
                 'phone',
                 'otp',
                 'password',
-                'password_confirmation'
+                'password_confirmation',
             ],
             properties: [
                 new OA\Property(
@@ -80,8 +81,8 @@ use OpenApi\Attributes as OA;
                         type: 'object',
                         example: [
                             'otp' => [
-                                'Invalid or expired verification code.'
-                            ]
+                                'Invalid or expired verification code.',
+                            ],
                         ]
                     ),
                 ]
@@ -94,14 +95,13 @@ use OpenApi\Attributes as OA;
     ]
 )]
 
-
 class ResetPasswordController extends Controller
 {
     public function __construct(
         private readonly PasswordResetService $service
     ) {}
 
-    public function resetPassword(ResetPasswordRequest $request)
+    public function resetPassword(ResetPasswordRequest $request): JsonResponse
     {
         $data = $request->validated();
 

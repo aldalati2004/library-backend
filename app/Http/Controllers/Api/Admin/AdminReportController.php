@@ -9,8 +9,8 @@ use App\Services\Reports\ReportService;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(
-    name: "Admin - Reports",
-    description: "Library loan and borrowed books reports"
+    name: 'Admin - Reports',
+    description: 'Library loan and borrowed books reports'
 )]
 class AdminReportController extends Controller
 {
@@ -19,56 +19,56 @@ class AdminReportController extends Controller
     ) {}
 
     #[OA\Get(
-        path: "/api/admin/reports",
-        operationId: "adminGetReports",
-        summary: "Get library reports",
-        description: "Returns loan orders and borrowed books within the selected date range.",
-        security: [["sanctum" => []]],
-        tags: ["Admin - Reports"],
+        path: '/api/admin/reports',
+        operationId: 'adminGetReports',
+        summary: 'Get library reports',
+        description: 'Returns loan orders and borrowed books within the selected date range.',
+        security: [['sanctum' => []]],
+        tags: ['Admin - Reports'],
         parameters: [
             new OA\Parameter(
-                name: "from_date",
-                description: "Start date",
-                in: "query",
+                name: 'from_date',
+                description: 'Start date',
+                in: 'query',
                 required: true,
                 schema: new OA\Schema(
-                    type: "string",
-                    format: "date",
-                    example: "2026-12-01"
+                    type: 'string',
+                    format: 'date',
+                    example: '2026-12-01'
                 )
             ),
             new OA\Parameter(
-                name: "to_date",
-                description: "End date",
-                in: "query",
+                name: 'to_date',
+                description: 'End date',
+                in: 'query',
                 required: true,
                 schema: new OA\Schema(
-                    type: "string",
-                    format: "date",
-                    example: "2026-12-31"
+                    type: 'string',
+                    format: 'date',
+                    example: '2026-12-31'
                 )
-            )
+            ),
         ],
         responses: [
             new OA\Response(
                 response: 200,
-                description: "Reports retrieved successfully"
+                description: 'Reports retrieved successfully'
             ),
             new OA\Response(
                 response: 401,
-                description: "Unauthenticated"
+                description: 'Unauthenticated'
             ),
             new OA\Response(
                 response: 403,
-                description: "Forbidden"
+                description: 'Forbidden'
             ),
             new OA\Response(
                 response: 422,
-                description: "Invalid date range"
-            )
+                description: 'Invalid date range'
+            ),
         ]
     )]
-    public function index(ReportRequest $request)
+    public function index(ReportRequest $request): ReportResource
     {
         return new ReportResource(
             $this->reportService->getReport(
