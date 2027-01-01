@@ -181,7 +181,7 @@ class AdminUserController extends Controller
                     new OA\Property(property: 'phone', type: 'string'),
                     new OA\Property(property: 'email', type: 'string', format: 'email', nullable: true),
                     new OA\Property(property: 'avatar', type: 'string', nullable: true),
-                    new OA\Property(property: 'preferred_language', type: 'string', nullable: true),
+                    new OA\Property(property: 'preferred_language', type: 'string', maxLength: 5),
                 ]
             )
         ),
