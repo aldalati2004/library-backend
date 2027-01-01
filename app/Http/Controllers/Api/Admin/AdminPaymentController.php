@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\User\PaymentResource;
+use App\Http\Resources\Admin\PaymentResource;
 use App\QueryFilters\PaymentFilter;
 use App\Services\Payments\PaymentService;
 use OpenApi\Attributes as OA;
