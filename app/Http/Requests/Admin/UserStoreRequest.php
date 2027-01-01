@@ -2,9 +2,15 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Services\Users\UserService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @phpstan-import-type UserStoreData from UserService
+ *
+ * @method ($key is null ? UserStoreData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
+ */
 class UserStoreRequest extends FormRequest
 {
     /**
@@ -23,9 +29,9 @@ class UserStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' => ['required', 'string', 'max:255'],
+            'first_name' => ['required', 'string', 'max:100'],
 
-            'last_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['required', 'string', 'max:100'],
 
             'phone' => [
                 'required',
@@ -40,7 +46,7 @@ class UserStoreRequest extends FormRequest
 
             'avatar' => ['nullable', 'string', 'max:255'],
 
-            'preferred_language' => ['nullable', 'string', 'max:5'],
+            'preferred_language' => ['sometimes', 'required', 'string', 'max:5'],
         ];
     }
 }

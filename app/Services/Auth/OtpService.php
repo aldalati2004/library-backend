@@ -15,6 +15,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 class OtpService
 {
     public const TTL = 300;
+
     public const RESEND_AFTER = 60;
 
     public function generateCode(): string
@@ -26,7 +27,7 @@ class OtpService
         string $email,
         OtpPurpose $purpose
     ): string {
-        return "otp:{$purpose->value}:" .
+        return "otp:{$purpose->value}:".
             hash('sha256', strtolower(trim($email)));
     }
 
@@ -44,16 +45,16 @@ class OtpService
         $key = $this->cacheKey($email, $purpose);
 
         // Serialise delivery and verification, including retries from another device.
-        $sent = Cache::lock($key . ':lock', 120)->get(function () use ($key, $email, $phone, $purpose) {
-            $wait = Cache::get($key . ':next', 0) - now()->timestamp;
+        $sent = Cache::lock($key.':lock', 120)->get(function () use ($key, $email, $phone, $purpose) {
+            $wait = Cache::get($key.':next', 0) - now()->timestamp;
             if ($wait > 0) {
                 throw new TooManyRequestsHttpException($wait, 'Please wait before requesting another code.');
             }
-            if (RateLimiter::tooManyAttempts($key . ':hour', 5)) {
-                throw new TooManyRequestsHttpException(RateLimiter::availableIn($key . ':hour'), 'Too many email requests.');
+            if (RateLimiter::tooManyAttempts($key.':hour', 5)) {
+                throw new TooManyRequestsHttpException(RateLimiter::availableIn($key.':hour'), 'Too many email requests.');
             }
 
-            RateLimiter::hit($key . ':hour', 3600);
+            RateLimiter::hit($key.':hour', 3600);
             $previous = Cache::get($key);
             do {
                 $code = $this->generateCode();
@@ -95,14 +96,14 @@ class OtpService
     // Only the sender may store a challenge. The caller already holds the per-address lock.
     private function storeCode(string $key, string $phone, string $code): void
     {
-        $now = now()->timestamp;
+        $now = now()->getTimestamp();
         $saved = Cache::put($key, [
             'digest' => $this->digest($key, $phone, $code),
             'attempts_left' => 5,
             'expires_at' => $now + self::TTL,
         ], self::TTL);
         abort_unless($saved, 503, 'Verification unavailable.');
-        abort_unless(Cache::put($key . ':next', $now + self::RESEND_AFTER, self::RESEND_AFTER), 503, 'Verification unavailable.');
+        abort_unless(Cache::put($key.':next', $now + self::RESEND_AFTER, self::RESEND_AFTER), 503, 'Verification unavailable.');
     }
 
     public function verifyCode(
@@ -113,7 +114,7 @@ class OtpService
     ): bool {
         $key = $this->cacheKey($email, $purpose);
 
-        return Cache::lock($key . ':lock', 10)->get(function () use ($key, $phone, $code) {
+        return Cache::lock($key.':lock', 10)->get(function () use ($key, $phone, $code) {
             $data = Cache::get($key);
             if ($data === null) {
                 return false;

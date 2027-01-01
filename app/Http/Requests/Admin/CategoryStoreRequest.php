@@ -2,9 +2,15 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Services\Categories\CategoryService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @phpstan-import-type CategoryStoreData from CategoryService
+ *
+ * @method ($key is null ? CategoryStoreData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
+ */
 class CategoryStoreRequest extends FormRequest
 {
     /**
@@ -27,12 +33,12 @@ class CategoryStoreRequest extends FormRequest
                 'required',
                 'string',
                 'max:100',
-                'unique:categories,name'
+                'unique:categories,name',
             ],
 
             'description' => [
                 'nullable',
-                'string'
+                'string',
             ],
         ];
     }

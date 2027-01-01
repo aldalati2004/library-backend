@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\Auth\AuthUserResource;
 use App\Services\Auth\AuthService;
 use App\Services\Auth\OtpService;
+use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Post(
@@ -113,7 +114,7 @@ class RegisterController extends Controller
         $this->authService = $authService;
     }
 
-    public function register(RegisterRequest $request)
+    public function register(RegisterRequest $request): JsonResponse
     {
         $user = $this->authService->registerUser(
             $request->validated()

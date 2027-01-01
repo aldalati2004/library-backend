@@ -2,9 +2,9 @@
 
 namespace App\Exceptions;
 
-use RuntimeException;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\Debug\ShouldntReport;
+use Illuminate\Http\JsonResponse;
+use RuntimeException;
 
 class BusinessException extends RuntimeException implements ShouldntReport
 {

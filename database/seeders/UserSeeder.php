@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
                 return;
             }
 
-            $password = env('LIBRARY_ADMIN_PASSWORD');
+            $password = config('app.library_admin_password');
 
             if (! $password) {
                 throw new \RuntimeException(
