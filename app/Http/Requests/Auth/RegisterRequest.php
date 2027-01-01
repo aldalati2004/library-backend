@@ -4,6 +4,7 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
@@ -13,6 +14,14 @@ class RegisterRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('email'))) {
+            $email = trim($this->input('email'));
+            $this->merge(['email' => $email === '' ? null : strtolower($email)]);
+        }
     }
 
     /**
@@ -31,7 +40,8 @@ class RegisterRequest extends FormRequest
                 'regex:/\A09[0-9]{8}\z/',
                 'unique:users,phone',
             ],
-            "email" => "nullable|email|max:255|unique:users,email",
+            'email' => ['nullable', 'string', 'email:rfc', 'max:254', 'unique:users,email'],
+            'otp' => ['nullable', Rule::prohibitedIf(! $this->filled('email')), 'string', 'regex:/\A[0-9]{6}\z/'],
             "password" => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }

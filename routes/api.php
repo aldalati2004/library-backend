@@ -8,5 +8,5 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 require __DIR__.'/Admin.php';
-require __DIR__.'/Auth.php';
+require __DIR__.'/auth.php';
 require __DIR__.'/User.php';
