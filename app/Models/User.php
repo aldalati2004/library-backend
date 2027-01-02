@@ -85,4 +85,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Loan::class);
     }
+
+    /** @return HasMany<Favorite, $this> */
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }

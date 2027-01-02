@@ -4,7 +4,9 @@ namespace App\Services\Authors;
 
 use App\Exceptions\BusinessException;
 use App\Models\Author;
+use App\Models\Book;
 use App\QueryFilters\AuthorFilter;
+use App\QueryFilters\BookFilter;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
@@ -25,6 +27,19 @@ class AuthorService
     public function getAuthorById(int $id): Author
     {
         return Author::query()->findOrFail($id);
+    }
+
+    /** @return LengthAwarePaginator<int, Book> */
+    public function getAuthorBooks(int $id, BookFilter $filters): LengthAwarePaginator
+    {
+        $author = $this->getAuthorById($id);
+
+        return $filters->apply()
+            ->where('author_id', $author->id)
+            ->where('stock_quantity', '>', 0)
+            ->with(['author', 'category', 'images'])
+            ->paginate(10)
+            ->withQueryString();
     }
 
     /**

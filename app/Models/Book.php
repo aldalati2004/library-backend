@@ -70,4 +70,10 @@ class Book extends Model
             'stock_quantity' => 'integer',
         ];
     }
+
+    /** @return HasMany<Favorite, $this> */
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }
