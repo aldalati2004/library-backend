@@ -22,10 +22,14 @@ class BookService
     /**
      * @return LengthAwarePaginator<int, Book>
      */
-    public function paginate(BookFilter $filters): LengthAwarePaginator
+    public function paginate(BookFilter $filters, bool $availableOnly = false): LengthAwarePaginator
     {
-        return $filters->apply()
-            ->with(['author', 'category', 'images'])
+        $query = $filters->apply();
+        if ($availableOnly) {
+            $query->where('stock_quantity', '>', 0);
+        }
+
+        return $query->with(['author', 'category', 'images'])
             ->paginate(10)
             ->withQueryString();
     }

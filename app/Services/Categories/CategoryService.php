@@ -3,7 +3,9 @@
 namespace App\Services\Categories;
 
 use App\Exceptions\BusinessException;
+use App\Models\Book;
 use App\Models\Category;
+use App\QueryFilters\BookFilter;
 use App\QueryFilters\CategoryFilter;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -25,6 +27,19 @@ class CategoryService
     public function getCategoryById(int $id): Category
     {
         return Category::query()->findOrFail($id);
+    }
+
+    /** @return LengthAwarePaginator<int, Book> */
+    public function getCategoryBooks(int $id, BookFilter $filters): LengthAwarePaginator
+    {
+        $category = $this->getCategoryById($id);
+
+        return $filters->apply()
+            ->where('category_id', $category->id)
+            ->where('stock_quantity', '>', 0)
+            ->with(['author', 'category', 'images'])
+            ->paginate(10)
+            ->withQueryString();
     }
 
     /**
