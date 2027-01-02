@@ -13,6 +13,7 @@ class FavoriteService
     public function paginate(User $user, FavoriteFilter $filters): LengthAwarePaginator
     {
         return $filters->apply($user)
+            ->whereHas('book')
             ->with(['book.author', 'book.category', 'book.images'])
             ->paginate(10)
             ->withQueryString();
